@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Block 2 Log">
+<meta name="theme-color" content="#171f2a">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACsklEQVR4Xu3cMU4bQRiG4QFxBDr3cIZIkConSkNHkQNwlVyACpA4Qw7APaKIBuHdHX0xOztjP08JG8z8/nkXyxFnl7urAlPOjYU5lgPLQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yF/k/Wd23n38+Pcbrw/Xqj9pc/8fs7rayP7JSpj84tCGO2ddyTI7s3cKnhjPKMTtajurTX71gCNVTVC9opqPloDeWAy9lySkHykFOOVAOcsqBcpBr8cbb7sev/W/s7fE+/25P1P4A20xv9dvK5GaU8u/jc5/io8kptZneustRffqrF5y45fmsPb11l4OhWQ68WiGnHCgHOeVAOcgpB8pBTjlQDnLKwawWb9l/oafnly/8apu4+73Jw/4P5cDvHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIPcYP/Z5/vtTX7GvvTzB4qr3FZwWyGnHCgHOeVAOcgpB8pBTjlQDnLKwUblqP6J7uoFJ255PmtPTznYqBylzG732+P92ot/HCan1GZ6Ld6ytwQH2mqAbitsd1thXMqBcpBTDpSDnHKgHOSUgxHK8fpwvfxEVS8YQvUU1Qua6ascC3PpZ2SHG+WYfS1HKdODO6bNeDd5ot6OeXa5uzr8R4Gj1F056IflYIRXK/RGOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOZj1F9BPWgMq7BE8AAAAAElFTkSuQmCC">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkJsb2NrIDIgTG9nIiwgInNob3J0X25hbWUiOiAiQmxvY2sgMiIsICJkZXNjcmlwdGlvbiI6ICJVcHBlci9Mb3dlciB0cmFpbmluZyB0cmFja2VyIHdpdGggcGVyLXNldCByZWZlcmVuY2VzIiwgInN0YXJ0X3VybCI6ICIuL2luZGV4Lmh0bWwiLCAic2NvcGUiOiAiLi8iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwgImJhY2tncm91bmRfY29sb3IiOiAiIzBmMTQxYiIsICJ0aGVtZV9jb2xvciI6ICIjMTcxZjJhIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBTUFBQUFEQUNBSUFBQURkdnZ0UUFBQUM1a2xFUVZSNFh1M2RNVTRiVVJSQVVSTmxDWFQwc0laSVNhcXNLRTA2aWl5QXJXUURWRWtrMXBBRnNJOElwUVBiWCtFT3d4OXpUbWwvWTcrbjYya1l5V2ZuRjVjN2VLNTN6MzBoUEJBUWlZQklCRVFpSUJJQmtRaUlSRUFrQWlJUkVJbUFTQVJFSWlBU0FaRUlpRVJBSkFJaUVSQ0pnRWdFUkNJZ0VnR1JDSWhFUUNRQ0loRVFpWUJJQkVRaUlCSUJrUWlJUkVBa0FpSVJFSW1BU0FSRUlpQVNBWkVJaUVSQUpBSWlFUkNKZ0VnRVJDSWdFZ0dSQ0loRVFDUUNJaEVRaVlCSUJFUWlJQklCa1FpSVJFQWtBaUo1bjE3OXdqNTgvZlBvSGU1dXJsNzRQYWV3b2NIbnZRSTlYZUp1dC8vQkU3T3R3U2NOYU84Uy96bnkxQW5ZM09BekJqUk1aSGhnbzRaekRRK3NiOGFBMkJBQmtRaUlSRUFrQWlJUkVJbUFTQVJFSWlDU1ZmK1pldkhsKzlNUGUzOTduU1o0MjE1OXBldGRnZmFPdXRzOVBIN29LWTZiWWFVckJUUk1aSGlBUjRZYkd4NVl4RW9CY2FvRVJDSWdFZ0dSQ0loRVFDUUNJaEVRaVlCSUJFUWlJQklCa1FpSVpOWDdnUmIwODlmdkJmL2FKTDc5bU9TRC9BZFhJQklCa1FpSVJFQWtBaUlSRUltQVNBUkVJaUFTQVpFSWlFUkFKQUlpRVJDSmdFZ0VSQ0lnRWdHUmJQV1cxcytmUHFhNXB6VGhiNmtNdVFLUkNJaEVRQ1FDSWhFUWlZQklCRVFpSUJJQmtRaUlSRUFrQWlKWkthRGhqNElORC9ESWNHUERBNHRZS1NCTzFYb0JIZnBDM045ZXIvTmRPVDB6ckhUVis0R0VzcmhYWCtsNlZ5Qk9rb0JJQkVRaUlCSUJrUWlJUkVBa0FpSVJFTW1NQWQzZFhCMmZhWGhnbzRaekRRK3NiOGFBZHJ0am01cHdpUXM2TXQyY2cwOGEwS0dHNWx6aXN2Yk9PTzNnWitjWGw4dk96NXN5N3hXSVRSQVFpWUJJQkVRaUlCSUJrUWlJUkVBa0FpSVJFSW1BU0FSRUlpQVNBWkVJaUVSQUpBSWlFUkNKZ0VnRVJDSWdFZ0dSQ0loRVFDUUNJaEVRaVlCSUJFUWlJQklCa1FpSVJFQWtBaUlSRUltQVNBUkVJaUFTQVpFSWlFUkFKQUlpRVJDSmdFZ0VSQ0lnRWdHUkNJaEVRQ1FDSWhFUWlZQklCRVFpSUJJQmtRaUlSRUFrZndFL3Qxb2IybmVpUGdBQUFBQkpSVTVFcmtKZ2dnPT0iLCAic2l6ZXMiOiAiMTkyeDE5MiIsICJ0eXBlIjogImltYWdlL3BuZyIsICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSJ9LCB7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWdBQUFBSUFDQUlBQUFCN0drT3RBQUFJOEVsRVFWUjRYdTNZd1UxY1Z4U0E0U0dpQkhic2NRMUlTVmF1aUUxMkxGeUFXMGtEckpKSXJvRUM2Q09La0tLWVlKdDVjeTk2Yy8vdld6TkhQT2tjZnQ1Y1hGM2ZIQURvK2FuM3lBRDhRd0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJT295K3R6bjV2YnU4ZnUvOHBmUEg4N3RtVGh2ZG5JQkYxZlhOd3M4eHFwK2VHUC9wd1JNWlNkWDRpdWcvZHB3YVlmRHhrL0JXOWpKeFhnRDJLTnRaL2FDVndFR3NwTkw4Z2F3TzBNdXphc0FBOW5KVlFrQVFKUUE3TXVvZjdXZWpaMUcwOWd0R2p1TkV3bkFqc3k0alJrejZaaXhQek5tc28wQUFFUUpBRUNVQU96RnZQZmllWk5aMjd6Tm1UZVpvd2dBUUpRQUFFUUpBRUNVQUFCRUNRQkFsQUFBUkFrQVFKUUFBRVFKQUVDVUFBQkVDUUJBbEFBQVJBa0FRSlFBQUVRSkFFQ1VBQUJFQ1FCQWxBQUFSQWtBUUpRQUFFUUpBRUNVQUFCRUNRQkFsQUFBUkYxR24vc1kxeDgvSGZQamg2ZUgrNk4rSG5nTGx6aWNBSHpQc1F2MzdOOVBLUUVNNFJJbjhSWFFOMjNidWY4NmZRSncraDJkUG1GVkF2QzZVUnN6YWc0MGpicWdVWE1XSXdDdkdMc3JZNmRCeDlqYkdUdHREUUx3MG93dG1URVQxamJqYW1iTVBHc0NBQkFsQUYrWjl3L0N2TW13bm5uM01tL3lPUklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpTHFNUG5mTUgzLytGWHRpQnZqdDl3RkQyRE52QUFCUkFnQVFKUUFBVVFJQUVDVUFBRkVDQUJBbEFBQlJBZ0FRSlFBQVVRSUFFQ1VBQUZFQ0FCQWxBQUJSQWdBUUpRQUFVUUlBRUNVQUFGRUNBQkFsQUFCUkFnQVFKUUFBVVFJQUVDVUFBRkVDQUJBbEFBQlJBZ0FRSlFBQVVRSUFFQ1VBQUZFQ0FCQWxBQUJSQWdBUUpRQUFVUUlBRUNVQUFGRUNBQkFsQUFCUkFnQVFKUUFBVVFJQUVDVUFBRkVDQUJBbEFBQlJBZ0FRSlFBQVVRSUFFSFVaZmU2WVgzLzVPZmJFREhCNzl6aGdDanZtRFFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBTDd5OUhBL2FSSG1UWWIxekx1WGVaUFBrUUFBUkFuQWUvQlBCK3lCUzN4QkFGNnlJckFITHZFZENNQXJ4bTdlMkduUU1mWjJ4azViZ3dDOGJ0U3VqSm9EVGFNdWFOU2N4UWpBTjUyNE1VOFA5eWRPQUE0SGx6alI1Y1RaNSsvNUwvajF4MDlIUFlxLyt6Q1dTNXhFQUg3TUgzVFlBNWM0bksrQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0FBS0lFQUNCS0FBQ2lCQUFnU2dBQW9nUUFJRW9BQUtJRUFDQktBQUNpQkFBZ1NnQUFvZ1FBSUVvQUFLSUVBQ0JLQUFDaUJBQWdTZ0FBb2dRQUlFb0E5dUxMNXcrVGZwVjVrMW5idk0yWk41bWpDQUJBbEFBQVJBbkFqc3g0TDU0eGs0NForek5qSnRzSXdMNk12WTJ4MDJnYXUwVmpwM0VpQVZpV1MyTnY3T1RlQ01EdUREbVNJVVBnMlpCMUdqS0VzUzZ1cm0vR1RtU1UyN3ZIYmFOY0dwUFl5Y1Y0QTlpdmJYL0h0MzBLM21MYmRtMzdGTy9BRzhCNStPRi9YbTZNZDJZbkZ5QUFBRkcrQWdLSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBS0FFQWlCSUFnQ2dCQUlnU0FJQW9BUUNJRWdDQUtBRUFpQklBZ0NnQkFJZ1NBSUFvQVFDSUVnQ0FLQUVBaUJJQWdDZ0JBSWdTQUlBb0FRQ0lFZ0NBcUw4QkVnUEZKVmx1NE1nQUFBQUFTVVZPUks1Q1lJST0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3BuZyIsICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSJ9XX0=">
+<style>
+  html{color-scheme:light dark}
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>Block 2 Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky day-tab header; scroll of exercise cards; each set = entry row with last-time reference beneath; sticky rest-timer bar. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface2:#e7ecf3; --fg:#141b26; --muted:#5a6b82;
+  --border:#d6dde7; --accent:#1f6feb; --accent-fg:#ffffff;
+  --good:#1a7f45; --good-bg:#def0e4; --warn:#9a5b06; --warn-bg:#f8ebd6; --bad:#c02a4a; --bad-bg:#fbe1e7;
+  --shadow:0 1px 2px rgba(20,27,38,.06),0 2px 10px rgba(20,27,38,.05);
+  --disp:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --surface:#171f2a; --surface2:#1f2a37; --fg:#e7edf5; --muted:#92a1b6;
+  --border:#283546; --accent:#4d8dff; --accent-fg:#071020;
+  --good:#44cf80; --good-bg:#132a1e; --warn:#e3a645; --warn-bg:#2d2514; --bad:#f2617a; --bad-bg:#2d1620;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.25);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#171f2a; --surface2:#1f2a37; --fg:#e7edf5; --muted:#92a1b6;
+  --border:#283546; --accent:#4d8dff; --accent-fg:#071020;
+  --good:#44cf80; --good-bg:#132a1e; --warn:#e3a645; --warn-bg:#2d2514; --bad:#f2617a; --bad-bg:#2d1620;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.45;
+  -webkit-text-size-adjust:100%;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  background:var(--surface);z-index:20}
+h1,h2,h3{font-family:var(--disp);margin:0}
+button{font-family:var(--body);cursor:pointer}
+input,textarea{font-family:var(--body);color:var(--fg)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--surface);
+  border-bottom:1px solid var(--border)}
+.hwrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:10px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.brand h1{font-size:1.15rem;letter-spacing:-.01em}
+.brand .goal{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:9px;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--border);background:var(--surface2);color:var(--muted);
+  border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:600;white-space:nowrap;line-height:1.1}
+.tab small{display:block;font-size:.62rem;font-weight:500;opacity:.8;letter-spacing:.03em}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+
+/* Main */
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:14px;padding-bottom:120px;max-width:620px;margin:0 auto}
+.daymeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.daymeta h2{font-size:1.3rem;letter-spacing:-.02em}
+.daymeta .last{font-size:.72rem;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);
+  padding:13px 13px 11px;margin-bottom:12px}
+.exhead{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.exname{font-family:var(--disp);font-weight:600;font-size:1.02rem;letter-spacing:-.01em;min-width:0}
+.target{flex:0 0 auto;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--surface2);
+  border:1px solid var(--border);border-radius:7px;padding:3px 7px;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;border-radius:7px;
+  padding:3px 7px;margin-top:2px}
+.badge.up{color:var(--good);background:var(--good-bg)}
+.exnote{font-size:.76rem;color:var(--muted);margin:7px 0 2px}
+.exnote.cue{color:var(--warn)}
+
+.sets{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.set{display:grid;grid-template-columns:22px 1fr;gap:9px;align-items:start;
+  border:1px solid var(--border);border-radius:10px;padding:7px 8px;background:var(--surface)}
+.set.hit{border-color:var(--good);background:var(--good-bg)}
+.set.under{border-color:var(--warn);background:var(--warn-bg)}
+.set.pain{outline:2px solid var(--bad);outline-offset:1px}
+.setno{font-family:var(--disp);font-weight:600;font-size:.9rem;color:var(--muted);text-align:center;padding-top:6px}
+.fields{min-width:0}
+.entry{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ipair{display:flex;align-items:center;gap:5px}
+.ipair label{font-size:.64rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.entry input{width:62px;border:1px solid var(--border);background:var(--bg);border-radius:8px;
+  padding:8px 7px;font-size:1rem;font-weight:600;text-align:center}
+.entry input.reps{width:52px}
+.entry input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.times{color:var(--muted);font-weight:600}
+.flag{margin-left:auto;border:1px solid var(--border);background:var(--surface2);border-radius:8px;
+  width:34px;height:34px;font-size:.95rem;line-height:1;color:var(--muted);flex:0 0 auto}
+.flag[aria-pressed="true"]{color:var(--bad);border-color:var(--bad);background:var(--bad-bg)}
+.ref{font-size:.74rem;color:var(--muted);margin-top:5px}
+.ref b{color:var(--fg);font-weight:600}
+.ref .none{opacity:.7;font-style:italic}
+.up-tick{color:var(--good);font-weight:700}
+
+.exnote-edit{width:100%;margin-top:9px;border:1px dashed var(--border);background:var(--bg);border-radius:9px;
+  padding:7px 9px;font-size:.8rem;resize:vertical;min-height:34px}
+.exnote-edit::placeholder{color:var(--muted)}
+
+.restchip{margin-top:10px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--fg);border-radius:9px;padding:6px 10px;font-size:.78rem;font-weight:600}
+
+.finish{display:flex;gap:9px;margin-top:4px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);border-radius:11px;
+  padding:12px 14px;font-size:.9rem;font-weight:700;flex:1}
+.btn.ghost{background:transparent;color:var(--accent)}
+.hint{font-size:.72rem;color:var(--muted);margin-top:8px;text-align:center}
+
+/* Zone 2 */
+.z2form{display:flex;flex-direction:column;gap:10px}
+.z2row{display:flex;gap:9px;flex-wrap:wrap}
+.z2field{flex:1 1 90px;min-width:0}
+.z2field label{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.z2field input{width:100%;border:1px solid var(--border);background:var(--bg);border-radius:9px;padding:9px;font-size:1rem;font-weight:600;text-align:center}
+.z2field.wide{flex:1 1 100%}
+.z2field.wide input{text-align:left;font-weight:400;font-size:.9rem}
+.z2note{font-size:.76rem;color:var(--muted)}
+.zlog{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.zitem{display:flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface);
+  border-radius:10px;padding:9px 11px;box-shadow:var(--shadow)}
+.zitem .zd{font-weight:600;font-size:.82rem}
+.zitem .zs{font-size:.74rem;color:var(--muted)}
+.pill{margin-left:auto;font-size:.68rem;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.in{color:var(--good);background:var(--good-bg)}
+.pill.off{color:var(--warn);background:var(--warn-bg)}
+
+/* History / all references */
+.refrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--border);align-items:baseline}
+.refrow:first-of-type{border-top:0}
+.refname{font-size:.83rem;font-weight:500;flex:1 1 auto;min-width:0}
+.refnums{font-size:.8rem;color:var(--muted);text-align:right;flex:0 0 auto;max-width:58%}
+.rtag{color:var(--good);font-weight:700}
+.refnums .none{font-style:italic;opacity:.7}
+
+/* Rest timer bar */
+.restbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--accent);color:var(--accent-fg);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:11px;padding-bottom:calc(11px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:12px;box-shadow:0 -2px 14px rgba(0,0,0,.18)}
+.restbar .rt{font-family:var(--disp);font-weight:700;font-size:1.5rem;letter-spacing:.02em}
+.restbar .rl{font-size:.72rem;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.restbar button{margin-left:auto;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);
+  color:var(--accent-fg);border-radius:9px;padding:8px 11px;font-size:.8rem;font-weight:700}
+.restbar button+button{margin-left:8px}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  z-index:40;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.82rem;
+  font-weight:600;box-shadow:var(--shadow);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+</style>
+
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <h1>Block 2 Log</h1>
+      <span class="goal">Upper / Lower · Strength + Recomp</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<div class="restbar" id="restbar" hidden>
+  <div>
+    <div class="rl">Rest</div>
+    <div class="rt tnum" id="rt">0:00</div>
+  </div>
+  <button id="rest30">+30s</button>
+  <button id="restskip">Skip</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const S=(w,r)=>[w,r];
+const PROGRAM={
+ "upper-a":{label:"Upper A",sub:"Push",ex:[
+   {id:"ua_bench",name:"Barbell Bench Press",sets:4,lo:4,hi:6,rest:150,note:"Neutral wrist, controlled tempo",seed:[S(70,6),S(70,6),S(75,6),S(75,6)]},
+   {id:"ua_csrow",name:"Chest-Supported Row",sets:4,lo:6,hi:8,rest:90,note:"Added for push/pull balance — chest on the pad, squeeze, no neck strain",seed:[]},
+   {id:"ua_mshld",name:"Machine Shoulder Press",sets:3,lo:8,hi:10,rest:90,note:"Swapped from dumbbells — push the last set near failure, easier on the wrist (last as DB: 45×10)",seed:[]},
+   {id:"ua_pull",name:"Pull-ups (neutral grip)",sets:3,lo:6,hi:10,rest:90,bw:true,note:"Bodyweight — enter added kg if you use a belt (0 = bodyweight)",seed:[S(0,8),S(0,6),S(0,4)]},
+   {id:"ua_pulld",name:"Lat Pulldown (front)",sets:3,lo:8,hi:10,rest:75,seed:[S(100,10),S(100,10),S(115,10)]},
+   {id:"ua_tri",name:"Triceps Cable Pushdown",sets:3,lo:12,hi:15,rest:60,seed:[S(70,15),S(80,15),S(80,12)]},
+   {id:"ua_lat",name:"Lateral Raise",sets:3,lo:12,hi:15,rest:60,note:"Light, strict",seed:[S(15,15),S(15,15),S(15,15)]},
+ ]},
+ "lower-a":{label:"Lower A",sub:"Squat",ex:[
+   {id:"la_squat",name:"Back Squat",sets:4,lo:4,hi:6,rest:150,note:"Brace, full depth",seed:[S(60,6),S(70,6),S(75,6),S(75,6)]},
+   {id:"la_rdl",name:"Romanian Deadlift",sets:3,lo:8,hi:10,rest:90,note:"Hamstring stretch, flat back",seed:[S(60,10),S(80,10),S(80,10)]},
+   {id:"la_slp",name:"Single-Leg Press",sets:3,lo:8,hi:10,rest:90,note:"Per leg",seed:[S(90,10),S(115,10),S(115,10)]},
+   {id:"la_legext",name:"Leg Extension",sets:3,lo:10,hi:12,rest:60,cue:"You hit 15 last time — add weight to stay inside 10–12",seed:[S(85,15),S(85,15),S(100,15)]},
+   {id:"la_calf",name:"Standing Calf Raise",sets:3,lo:12,hi:15,rest:60,note:"Full stretch + pause",seed:[S(63,15),S(74,15),S(74,15)]},
+   {id:"la_core",name:"Hanging Knee Raise",sets:3,lo:10,hi:15,rest:60,note:"Core",seed:[]},
+ ]},
+ "upper-b":{label:"Upper B",sub:"Shoulders",ex:[
+   {id:"ub_ohp",name:"Barbell Shoulder Press",sets:4,lo:6,hi:8,rest:150,cue:"Try 37.5 ×4 to keep every set in range (last set fell to 5)",seed:[S(40,8),S(40,8),S(40,7),S(40,5)]},
+   {id:"ub_incl",name:"Incline DB Press (30°)",sets:3,lo:8,hi:10,rest:90,note:"Upper chest",seed:[S(40,10),S(45,10),S(45,10)]},
+   {id:"ub_pulld",name:"Lat Pulldown (neutral)",sets:4,lo:8,hi:10,rest:75,seed:[S(100,10),S(115,10),S(115,10),null]},
+   {id:"ub_row",name:"Cable Row (single)",sets:3,lo:8,hi:10,rest:75,note:"Per arm",seed:[S(100,10),S(100,10),S(100,10)]},
+   {id:"ub_lat",name:"Lateral Raise",sets:3,lo:12,hi:15,rest:60,seed:[S(15,15),S(15,15),S(15,15)]},
+   {id:"ub_bi",name:"Biceps Curl (barbell)",sets:2,lo:10,hi:10,rest:60,seed:[S(40,10),S(40,10)]},
+   {id:"ub_dip",name:"Dips",sets:2,lo:10,hi:10,rest:60,bw:true,note:"Bodyweight — enter added kg if weighted",seed:[S(0,10),S(0,10)]},
+ ]},
+ "lower-b":{label:"Lower B",sub:"Deadlift",ex:[
+   {id:"lb_dead",name:"Deadlift (from floor)",sets:4,lo:4,hi:6,rest:150,note:"Neutral spine, drive through heels",seed:[S(80,6),S(90,6),S(90,6),S(100,6)]},
+   {id:"lb_lp",name:"Leg Press",sets:3,lo:8,hi:10,rest:90,seed:[S(45,10),S(70,10),S(70,10)]},
+   {id:"lb_legext",name:"Leg Extension",sets:3,lo:10,hi:12,rest:60,seed:[S(38,12),S(45,12),S(52,12)]},
+   {id:"lb_curl",name:"Seated Leg Curl",sets:3,lo:10,hi:12,rest:60,seed:[S(24,12),S(31,12),S(38,12)]},
+   {id:"lb_calf",name:"Standing Calf Raise",sets:3,lo:12,hi:15,rest:60,seed:[S(63,15),S(74,15),S(74,15)]},
+   {id:"lb_core",name:"Crunch Machine",sets:3,lo:10,hi:15,rest:60,note:"Core",seed:[]},
+ ]},
+};
+const DAY_IDS=["upper-a","lower-a","upper-b","lower-b"];
+const SEED_ZONE2=[{date:"2026-08-11",dur:30,avg:126,max:141,note:"Assault bike"}];
+
+const LS="block2log_v1";
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.v===1)return s;}catch(e){}
+  return {v:1,today:{},notes:{},refs:{},done:{},zone2:SEED_ZONE2.slice()};}
+let state=load();
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+
+let current="upper-a";
+
+function ref(ex,i){const r=state.refs[ex.id];if(r&&r[i])return r[i];return ex.seed[i]||null;}
+function today(ex){if(!state.today[ex.id])state.today[ex.id]=[];return state.today[ex.id];}
+function tset(ex,i){const t=today(ex);if(!t[i])t[i]={w:"",r:"",pain:false};return t[i];}
+
+function setClass(ex,i){const t=(state.today[ex.id]||[])[i];if(!t)return "";
+  const rv=t.r===""?null:Number(t.r);let c="";
+  if(rv!=null){if(rv>=ex.hi)c="hit";else if(rv<ex.lo)c="under";}
+  if(t.pain)c+=" pain";return c.trim();}
+
+function badgeUp(ex){for(let i=0;i<ex.sets;i++){const t=(state.today[ex.id]||[])[i];
+  if(!t||t.r===""||Number(t.r)<ex.hi)return false;}return true;}
+
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+
+function tabsHTML(){
+  const list=[...DAY_IDS.map(id=>({id,...PROGRAM[id]})),{id:"refs",label:"History",sub:"All refs"},{id:"zone2",label:"Zone 2",sub:"Cardio"}];
+  return list.map(d=>`<button class="tab" role="tab" data-day="${d.id}" aria-selected="${d.id===current}">
+     ${d.label}<small>${d.sub}</small></button>`).join("");
+}
+
+function refLine(ex,i){
+  const r=ref(ex,i),t=(state.today[ex.id]||[])[i];
+  if(!r)return `<div class="ref"><span class="none">— first time, no reference</span></div>`;
+  const [w,rp]=r;const wtxt=ex.bw?(Number(w)?`+${w}kg`:"BW"):`${w}`;
+  let up="";
+  if(t&&t.w!==""&&!ex.bw&&Number(t.w)>Number(w))up=` <span class="up-tick">▲</span>`;
+  const unit=ex.bw?"":" kg";
+  return `<div class="ref">last: <b>${esc(wtxt)}${ex.bw?"":""}</b> ${ex.bw?"":"× "}<b>${esc(rp)}</b>${ex.bw?" reps":" reps"}${up}</div>`;
+}
+
+function setHTML(ex,i){
+  const t=tset(ex,i);
+  const wLabel=ex.bw?"+kg":"kg";
+  return `<div class="set ${setClass(ex,i)}" data-ex="${ex.id}" data-i="${i}">
+    <div class="setno">${i+1}</div>
+    <div class="fields">
+      <div class="entry">
+        <div class="ipair"><label>${wLabel}</label>
+          <input class="wt" inputmode="decimal" value="${esc(t.w)}" data-f="w" aria-label="Set ${i+1} weight"></div>
+        <span class="times">×</span>
+        <div class="ipair"><label>reps</label>
+          <input class="reps" inputmode="numeric" value="${esc(t.r)}" data-f="r" aria-label="Set ${i+1} reps"></div>
+        <button class="flag" data-f="pain" aria-pressed="${t.pain}" title="Flag discomfort">⚑</button>
+      </div>
+      ${refLine(ex,i)}
+    </div>
+  </div>`;
+}
+
+function cardHTML(ex){
+  const note=state.notes[ex.id]||"";
+  const cue=ex.cue?`<div class="exnote cue">${esc(ex.cue)}</div>`:(ex.note?`<div class="exnote">${esc(ex.note)}</div>`:"");
+  let sets="";for(let i=0;i<ex.sets;i++)sets+=setHTML(ex,i);
+  const rm=Math.floor(ex.rest/60),rs=ex.rest%60;
+  const rtxt=rs?`${rm}:${String(rs).padStart(2,"0")}`:`${rm} min`;
+  return `<div class="card" data-card="${ex.id}">
+    <div class="exhead">
+      <div style="min-width:0">
+        <div class="exname">${esc(ex.name)}</div>
+        <span class="badge up" data-badge="${ex.id}" ${badgeUp(ex)?"":"hidden"}>⬆ Add weight next time</span>
+      </div>
+      <span class="target">${ex.sets}×${ex.lo}${ex.hi===ex.lo?"":"–"+ex.hi}</span>
+    </div>
+    ${cue}
+    <div class="sets">${sets}</div>
+    <button class="restchip" data-rest="${ex.rest}">⏱ Rest ${rtxt}</button>
+    <textarea class="exnote-edit" data-note="${ex.id}" placeholder="Notes for this exercise…">${esc(note)}</textarea>
+  </div>`;
+}
+
+function dayHTML(id){
+  const d=PROGRAM[id];
+  const last=state.done[id]?`Last done ${state.done[id]}`:"Not logged yet";
+  let cards="";d.ex.forEach(ex=>cards+=cardHTML(ex));
+  return `<div class="daymeta"><h2>${d.label} <span style="color:var(--muted);font-weight:500;font-size:.8rem">· ${d.sub}</span></h2>
+      <span class="last">${last}</span></div>
+    ${cards}
+    <div class="finish">
+      <button class="btn" data-finish="${id}">Finish ${d.label} → save as reference</button>
+    </div>
+    <div class="hint">Saving copies today's numbers into the reference line and clears the inputs for next time.</div>`;
+}
+
+function zone2HTML(){
+  const rows=state.zone2.map((z,idx)=>{
+    const inz=z.avg>=120&&z.avg<=130;
+    return `<div class="zitem">
+      <div><div class="zd tnum">${esc(z.date)}</div>
+      <div class="zs tnum">${esc(z.dur)} min · avg ${esc(z.avg)} · max ${esc(z.max)}${z.note?" · "+esc(z.note):""}</div></div>
+      <span class="pill ${inz?"in":"off"}">${inz?"In zone ✓":"Above zone 2"}</span>
+    </div>`;}).join("");
+  return `<div class="daymeta"><h2>Zone 2 <span style="color:var(--muted);font-weight:500;font-size:.8rem">· Cardio</span></h2></div>
+    <div class="card">
+      <div class="z2note" style="margin-bottom:11px">Target average HR <b style="color:var(--fg)">120–130 bpm</b>. Steer by heart rate, not RPM — ease off if the average climbs. A brief high max is fine; the average defines the session.</div>
+      <div class="z2form">
+        <div class="z2row">
+          <div class="z2field"><label>Duration (min)</label><input id="z_dur" inputmode="numeric"></div>
+          <div class="z2field"><label>Avg HR</label><input id="z_avg" inputmode="numeric"></div>
+          <div class="z2field"><label>Max HR</label><input id="z_max" inputmode="numeric"></div>
+        </div>
+        <div class="z2field wide"><label>Note (bike, treadmill…)</label><input id="z_note"></div>
+        <button class="btn" id="z_add">Log session</button>
+      </div>
+    </div>
+    <div class="zlog">${rows||'<div class="hint">No sessions logged yet.</div>'}</div>`;
+}
+
+function fmtRef(ex,i){const r=ref(ex,i);if(!r)return null;const w=r[0],rp=r[1];
+  const wt=ex.bw?(Number(w)?`+${w}`:"BW"):`${w}`;return `${wt}×${rp}`;}
+function readyRefs(ex){for(let i=0;i<ex.sets;i++){const r=ref(ex,i);if(!r||Number(r[1])<ex.hi)return false;}return true;}
+function refsHTML(){
+  let out=`<div class="daymeta"><h2>History <span style="color:var(--muted);font-weight:500;font-size:.8rem">· All references</span></h2></div>
+    <div class="z2note" style="margin-bottom:12px">Your last logged numbers for every lift. Finishing a day updates these. <span style="color:var(--good)">⬆</span> means every set hit the top of its range last time — add weight.</div>`;
+  DAY_IDS.forEach(id=>{
+    const d=PROGRAM[id];
+    const last=state.done[id]?state.done[id]:"not logged";
+    out+=`<div class="card"><div class="exhead"><div class="exname" style="font-size:.95rem">${d.label} <span style="color:var(--muted);font-weight:500;font-size:.8rem">${d.sub}</span></div><span class="target">${last}</span></div>`;
+    d.ex.forEach(ex=>{
+      const parts=[];let has=false;
+      for(let i=0;i<ex.sets;i++){const f=fmtRef(ex,i);if(f){parts.push(f);has=true;}else parts.push("—");}
+      const ready=has&&readyRefs(ex);
+      out+=`<div class="refrow"><div class="refname">${esc(ex.name)}${ready?' <span class="rtag">⬆</span>':''}</div>
+        <div class="refnums tnum">${has?parts.join("  ·  "):'<span class="none">no data yet</span>'}</div></div>`;
+    });
+    out+=`</div>`;
+  });
+  return out;
+}
+
+function render(){
+  document.getElementById("tabs").innerHTML=tabsHTML();
+  document.getElementById("main").innerHTML=current==="zone2"?zone2HTML():current==="refs"?refsHTML():dayHTML(current);
+  window.scrollTo(0,0);
+}
+
+/* ---- events ---- */
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab");if(!b)return;current=b.dataset.day;render();});
+
+document.getElementById("main").addEventListener("input",e=>{
+  const el=e.target;
+  if(el.dataset.note!=null){state.notes[el.dataset.note]=el.value;save();return;}
+  if(el.classList.contains("wt")||el.classList.contains("reps")){
+    const set=el.closest(".set");const exId=set.dataset.ex,i=+set.dataset.i;
+    const ex=PROGRAM[current].ex.find(x=>x.id===exId);
+    const t=tset(ex,i);t[el.dataset.f]=el.value;save();
+    set.className="set "+setClass(ex,i);
+    // refresh reference ▲ indicator + badge without losing focus
+    const refEl=set.querySelector(".ref");if(refEl)refEl.outerHTML=refLine(ex,i);
+    const badge=document.querySelector(`[data-badge="${exId}"]`);
+    if(badge)badge.hidden=!badgeUp(ex);
+  }
+});
+
+document.getElementById("main").addEventListener("click",e=>{
+  const flag=e.target.closest(".flag");
+  if(flag){const set=flag.closest(".set");const exId=set.dataset.ex,i=+set.dataset.i;
+    const ex=PROGRAM[current].ex.find(x=>x.id===exId);const t=tset(ex,i);
+    t.pain=!t.pain;flag.setAttribute("aria-pressed",t.pain);save();
+    set.className="set "+setClass(ex,i);return;}
+  const rest=e.target.closest("[data-rest]");
+  if(rest){startRest(+rest.dataset.rest);return;}
+  const fin=e.target.closest("[data-finish]");
+  if(fin){finishDay(fin.dataset.finish);return;}
+  const za=e.target.closest("#z_add");
+  if(za){addZone();return;}
+});
+
+function finishDay(id){
+  const d=PROGRAM[id];let any=false;
+  d.ex.forEach(ex=>{
+    const t=state.today[ex.id];if(!t)return;
+    const refs=[];for(let i=0;i<ex.sets;i++){const s=t[i];
+      if(s&&(s.w!==""||s.r!=="")){refs[i]=[s.w===""?0:s.w,s.r===""?0:s.r];any=true;}
+      else refs[i]=ref(ex,i);}
+    state.refs[ex.id]=refs;delete state.today[ex.id];
+  });
+  if(any){const now=new Date();state.done[id]=now.toISOString().slice(0,10);
+    toast(`${d.label} saved as reference`);}
+  else toast("Nothing entered yet");
+  save();render();
+}
+
+function addZone(){
+  const dur=+document.getElementById("z_dur").value;
+  const avg=+document.getElementById("z_avg").value;
+  const max=+document.getElementById("z_max").value;
+  const note=document.getElementById("z_note").value.trim();
+  if(!dur||!avg){toast("Enter duration and avg HR");return;}
+  state.zone2.unshift({date:new Date().toISOString().slice(0,10),dur,avg,max:max||avg,note});
+  save();render();toast(avg>=120&&avg<=130?"Logged — in zone ✓":"Logged — above zone 2");
+}
+
+/* ---- rest timer ---- */
+let remain=0,timer=null,actx=null;
+const bar=document.getElementById("restbar"),rt=document.getElementById("rt");
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function startRest(sec){remain=sec;bar.hidden=false;rt.textContent=fmt(remain);
+  clearInterval(timer);timer=setInterval(()=>{remain--;rt.textContent=fmt(Math.max(remain,0));
+    if(remain<=0){clearInterval(timer);beep();setTimeout(()=>bar.hidden=true,1500);}},1000);}
+document.getElementById("rest30").onclick=()=>{remain+=30;rt.textContent=fmt(remain);};
+document.getElementById("restskip").onclick=()=>{clearInterval(timer);bar.hidden=true;};
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);
+  o.frequency.value=880;g.gain.value=.12;o.start();
+  o.stop(actx.currentTime+.18);}catch(e){}}
+
+/* ---- toast ---- */
+let tt;const toastEl=document.getElementById("toast");
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(tt);
+  tt=setTimeout(()=>toastEl.classList.remove("show"),1900);}
+
+render();
+</script>
+
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
+</body>
+</html>
